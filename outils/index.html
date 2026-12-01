@@ -101,45 +101,60 @@ h2 {
 }
 .drawer-head p { margin: 0; color: var(--muted); font-size: 14px; }
 
-/* Une ligne par catégorie : on fait défiler les outils vers la gauche ou la droite */
+/* Une ligne par catégorie, en carrousel : l'outil du centre est net, les voisins s'estompent,
+   et la ligne tourne en boucle (on revient au premier outil après le dernier). */
+.rail { position: relative; }
 .grid {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 32px) / 3);
-  gap: 16px;
+  grid-auto-columns: min(400px, 42%);
+  gap: 18px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 2px;
-  padding: 6px 2px 14px;
-  margin: -6px -2px 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-width: none;
+  padding: 10px 0 18px;
   cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
+.grid::-webkit-scrollbar { display: none; }
+.grid > .tool {
+  scroll-snap-align: center;
+  --d: 0;
+  transform: scale(calc(1 - var(--d) * .07));
+  filter: blur(calc(var(--d) * 2.2px)) saturate(calc(1 - var(--d) * .35));
+  opacity: calc(1 - var(--d) * .4);
+  transition: border-color .15s ease, box-shadow .15s ease;
+  will-change: transform, filter;
+}
+.grid > .tool.is-center { box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tc) 80%, #000); }
+.grid > .tool:not(.is-center):hover { transform: scale(calc(1 - var(--d) * .07)); }
 .grid.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .grid.is-dragging .tool { pointer-events: none; }
-.grid::-webkit-scrollbar { height: 8px; }
-.grid::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
-.grid > .tool { scroll-snap-align: start; }
-@media (max-width: 900px) { .grid { grid-auto-columns: calc((100% - 16px) / 2); } }
-@media (max-width: 600px) { .grid { grid-auto-columns: 86%; } }
-/* fondu sur le bord quand il reste des outils à voir */
-.rail { position: relative; }
-.rail::before, .rail::after { content: ""; position: absolute; top: 0; bottom: 14px; width: 36px; pointer-events: none; opacity: 0; transition: opacity .2s ease; z-index: 2; }
-.rail::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
-.rail::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
-.rail.can-left::before, .rail.can-right::after { opacity: 1; }
-.nav { margin-left: auto; display: flex; gap: 8px; }
-.nav[hidden] { display: none; }
-.nav button {
-  width: 34px; height: 34px; display: grid; place-items: center;
-  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--fg); cursor: pointer;
+/* Une seule carte : pas de carrousel */
+.grid.is-single { justify-content: center; cursor: default; -webkit-mask-image: none; mask-image: none; }
+
+/* Flèches bien visibles, posées sur les bords de la ligne */
+.arrow {
+  position: absolute; top: 50%; z-index: 3;
+  width: 52px; height: 52px; margin-top: -26px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: var(--fg); color: var(--bg);
+  box-shadow: 0 10px 24px -10px rgba(23, 32, 51, .55), 0 0 0 4px var(--bg);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
 }
-.nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-.nav button:disabled { opacity: .35; cursor: default; }
-.nav button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.arrow[hidden] { display: none; }
+.arrow.prev { left: 6px; }
+.arrow.next { right: 6px; }
+.arrow:hover { transform: scale(1.08); background: var(--accent); color: #fff; }
+.arrow:active { transform: scale(.96); }
+.arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) { .arrow { width: 42px; height: 42px; margin-top: -21px; } .grid { grid-auto-columns: 78%; } }
+@media (prefers-reduced-motion: reduce) { .grid > .tool { filter: none; transform: none; } }
 .count { font: 500 12px var(--mono); color: var(--muted); }
 
 .tool {
@@ -394,9 +409,11 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <h2 id="atelier">En atelier</h2>
       <p>Pendant les cérémonies, avec toute l'équipe</p>
       <span class="count">4 outils</span>
-      <div class="nav" hidden><button type="button" data-dir="-1" aria-controls="grid-atelier" aria-label="Outils précédents"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" data-dir="1" aria-controls="grid-atelier" aria-label="Outils suivants"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
     </div>
-    <div class="rail"><div class="grid" id="grid-atelier" tabindex="0" aria-label="Outils">
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-atelier" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-atelier" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-atelier" tabindex="0" aria-label="Outils">
       <a class="tool" id="poker-planning" href="https://agileroy.github.io/poker-planning/" target="_blank" rel="noopener" style="--tc:#2F5D50">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-16 118 118)"><rect x="92" y="34" width="52" height="76" rx="7" class="w sh"/><text x="118" y="83" class="cnum">3</text><rect x="98" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(-6 158 118)"><rect x="132" y="34" width="52" height="76" rx="7" class="w sh"/><text x="158" y="83" class="cnum">5</text><rect x="138" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(5 198 118)"><rect x="172" y="34" width="52" height="76" rx="7" class="w sh"/><text x="198" y="83" class="cnum">8</text><rect x="178" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(15 238 118)"><rect x="212" y="34" width="52" height="76" rx="7" class="w sh"/><text x="238" y="83" class="cnum">✂</text><rect x="218" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(-24 70 100)"><rect x="44" y="44" width="52" height="76" rx="7" class="c sh"/><path d="M52 52h36v60H52z" class="lw" /></g></svg></div>
         <div class="body">
@@ -449,9 +466,11 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <h2 id="progresser">Progresser</h2>
       <p>Faire le point avec une personne, ou avec toute l'équipe</p>
       <span class="count">3 outils</span>
-      <div class="nav" hidden><button type="button" data-dir="-1" aria-controls="grid-progresser" aria-label="Outils précédents"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" data-dir="1" aria-controls="grid-progresser" aria-label="Outils suivants"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
     </div>
-    <div class="rail"><div class="grid" id="grid-progresser" tabindex="0" aria-label="Outils">
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-progresser" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-progresser" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-progresser" tabindex="0" aria-label="Outils">
       <a class="tool" id="moving-motivators" href="https://agileroy.github.io/moving-motivators/" target="_blank" rel="noopener" style="--tc:#E0782B">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M24 70h272" class="ln o4" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="34" y="66" width="30" height="44" rx="5" class="cs sh"/><rect x="72" y="34" width="30" height="44" rx="5" class="c sh"/><rect x="110" y="54" width="30" height="44" rx="5" class="cs sh"/><rect x="148" y="24" width="30" height="44" rx="5" class="c sh"/><rect x="186" y="60" width="30" height="44" rx="5" class="cs sh"/><rect x="224" y="42" width="30" height="44" rx="5" class="c sh"/><rect x="262" y="68" width="30" height="44" rx="5" class="cs sh"/></svg></div>
         <div class="body">
@@ -493,9 +512,11 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <h2 id="pilotage">Pilotage</h2>
       <p>Anticiper les livraisons à partir des données réelles de l'équipe</p>
       <span class="count">1 outil</span>
-      <div class="nav" hidden><button type="button" data-dir="-1" aria-controls="grid-pilotage" aria-label="Outils précédents"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" data-dir="1" aria-controls="grid-pilotage" aria-label="Outils suivants"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
     </div>
-    <div class="rail"><div class="grid" id="grid-pilotage" tabindex="0" aria-label="Outils">
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-pilotage" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-pilotage" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-pilotage" tabindex="0" aria-label="Outils">
       <a class="tool" id="monte-carlo" href="https://agileroy.github.io/monte-carlo/" target="_blank" rel="noopener" style="--tc:#2D50D2">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><rect x="60" y="101" width="12" height="7" rx="2" class="cs"/><rect x="76" y="93" width="12" height="15" rx="2" class="cs"/><rect x="92" y="81" width="12" height="27" rx="2" class="cs"/><rect x="108" y="62" width="12" height="46" rx="2" class="cs"/><rect x="124" y="43" width="12" height="65" rx="2" class="c"/><rect x="140" y="30" width="12" height="78" rx="2" class="c"/><rect x="156" y="33" width="12" height="75" rx="2" class="c"/><rect x="172" y="47" width="12" height="61" rx="2" class="c"/><rect x="188" y="64" width="12" height="44" rx="2" class="c"/><rect x="204" y="79" width="12" height="29" rx="2" class="cs"/><rect x="220" y="91" width="12" height="17" rx="2" class="cs"/><rect x="236" y="100" width="12" height="8" rx="2" class="cs"/><rect x="252" y="103" width="12" height="5" rx="2" class="cs"/><path d="M156 18v92" class="ln o5" stroke-width="1.5" stroke-dasharray="3 4"/><text x="156" y="14" class="tiny">P50</text><path d="M204 18v92" class="ln o5" stroke-width="1.5" stroke-dasharray="3 4"/><text x="204" y="14" class="tiny">P85</text><path d="M236 18v92" class="ln o5" stroke-width="1.5" stroke-dasharray="3 4"/><text x="236" y="14" class="tiny">P95</text><path d="M54 110h222" class="ln o4" stroke-width="1.5"/></svg></div>
         <div class="body">
@@ -515,9 +536,11 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <h2 id="formation">En formation</h2>
       <p>Jeux et ateliers pour se former : Scrum, flux, techniques produit</p>
       <span class="count">6 outils</span>
-      <div class="nav" hidden><button type="button" data-dir="-1" aria-controls="grid-formation" aria-label="Outils précédents"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" data-dir="1" aria-controls="grid-formation" aria-label="Outils suivants"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
     </div>
-    <div class="rail"><div class="grid" id="grid-formation" tabindex="0" aria-label="Outils">
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-formation" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-formation" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-formation" tabindex="0" aria-label="Outils">
       <a class="tool" id="roles-responsabilites" href="https://agileroy.github.io/roles-responsabilites/" target="_blank" rel="noopener" style="--tc:#B4457A">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><circle cx="134" cy="56" r="38" class="c o5"/><circle cx="186" cy="56" r="38" class="cs o9"/><circle cx="160" cy="92" r="38" class="c o3"/><text x="114" y="50" class="lbl">PO</text><text x="206" y="50" class="lbl">SM</text><text x="160" y="116" class="lbl">Dev</text><rect x="238" y="18" width="34" height="48" rx="5" class="w sh" transform="rotate(10 255 42)"/><text x="256" y="48" class="lbl" transform="rotate(10 255 42)">?</text></svg></div>
         <div class="body">
@@ -596,64 +619,112 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 })();
 </script>
 <script>
-// Rangées défilantes : flèches, fondu sur les bords, glisser à la souris.
-document.querySelectorAll('.grid').forEach(function (grid) {
-  var rail = grid.parentElement;
-  var nav = grid.closest('section').querySelector('.nav');
-  var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
-  function update() {
-    var max = grid.scrollWidth - grid.clientWidth;
-    var left = grid.scrollLeft > 4, right = grid.scrollLeft < max - 4;
-    nav.hidden = max <= 4;
-    prev.disabled = !left; next.disabled = !right;
-    rail.classList.toggle('can-left', left); rail.classList.toggle('can-right', right);
-  }
-  function step() { var card = grid.querySelector('.tool'); return card ? card.getBoundingClientRect().width + 16 : 300; }
-  nav.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    grid.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: 'smooth' });
-  });
-  grid.addEventListener('keydown', function (e) {
-    if (e.target !== grid) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); grid.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * step(), behavior: 'smooth' }); }
-  });
-  // Glisser à la souris (le doigt et le pavé tactile défilent déjà nativement)
-  var startX = 0, startLeft = 0, down = false, moved = false;
-  grid.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    down = true; moved = false; startX = e.clientX; startLeft = grid.scrollLeft;
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (!down) return;
-    var dx = e.clientX - startX;
-    if (!moved && Math.abs(dx) > 6) { moved = true; grid.classList.add('is-dragging'); }
-    if (moved) grid.scrollLeft = startLeft - dx;
-  });
-  window.addEventListener('pointerup', function () {
-    if (!down) return; down = false;
-    if (moved) {
-      // laisse le clic qui suit le glisser sans effet, puis réaligne sur une carte
-      var stop = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
-      grid.addEventListener('click', stop, true);
-      setTimeout(function () { grid.removeEventListener('click', stop, true); grid.classList.remove('is-dragging'); }, 0);
+// Carrousels : boucle infinie (copies des cartes avant et après), carte du centre nette,
+// voisines estompées, flèches, clavier, glisser à la souris. Le doigt et le pavé tactile défilent nativement.
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rails = [];
+  document.querySelectorAll('.grid').forEach(function (grid) {
+    var originals = Array.prototype.slice.call(grid.children);
+    var n = originals.length;
+    var rail = grid.parentElement;
+    var prev = rail.querySelector('.arrow.prev'), next = rail.querySelector('.arrow.next');
+    if (n < 2) { grid.classList.add('is-single'); return; }
+    // copies : [copie][originaux][copie]
+    function clone(card) {
+      var c = card.cloneNode(true);
+      c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.classList.add('is-clone');
+      return c;
     }
+    var before = originals.map(clone), after = originals.map(clone);
+    before.forEach(function (c) { grid.insertBefore(c, originals[0]); });
+    after.forEach(function (c) { grid.appendChild(c); });
+    prev.hidden = next.hidden = false;
+    var cards = Array.prototype.slice.call(grid.children);
+
+    function setWidth() { return originals[0].offsetLeft - before[0].offsetLeft; }
+    function centerLeft(card) { return card.offsetLeft - grid.offsetLeft + card.offsetWidth / 2 - grid.clientWidth / 2; }
+    function jump(left) { grid.style.scrollSnapType = 'none'; grid.scrollLeft = left; requestAnimationFrame(function () { grid.style.scrollSnapType = ''; }); }
+    function centerOn(card, smooth) { grid.scrollTo({ left: centerLeft(card), behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+    function current() {
+      var mid = grid.scrollLeft + grid.clientWidth / 2 + grid.offsetLeft, best = 0, bestD = Infinity;
+      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+      return best;
+    }
+    // Garde la vue dans les originaux : si on est sur une copie, on saute d'une longueur de jeu
+    function wrap() {
+      var i = current();
+      if (i < n) jump(grid.scrollLeft + setWidth());
+      else if (i >= 2 * n) jump(grid.scrollLeft - setWidth());
+    }
+    function paint() {
+      var mid = grid.scrollLeft + grid.clientWidth / 2 + grid.offsetLeft;
+      cards.forEach(function (c) {
+        var d = Math.min(1.6, Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 18));
+        c.style.setProperty('--d', d.toFixed(3));
+        c.classList.toggle('is-center', d < .5);
+      });
+    }
+    var raf = 0, idle = 0;
+    grid.addEventListener('scroll', function () {
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); });
+      clearTimeout(idle); idle = setTimeout(wrap, 140);
+    }, { passive: true });
+    function go(dir) { centerOn(cards[current() + dir], true); }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    grid.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+    // Un clic sur une carte de côté la ramène au centre au lieu d'ouvrir l'outil
+    grid.addEventListener('click', function (e) {
+      var card = e.target.closest('.tool');
+      if (card && !card.classList.contains('is-center')) { e.preventDefault(); centerOn(card, true); }
+    });
+    // Glisser à la souris
+    var startX = 0, startLeft = 0, down = false, moved = false;
+    grid.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = grid.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) { moved = true; grid.classList.add('is-dragging'); }
+      if (moved) grid.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return; down = false;
+      if (!moved) return;
+      var stop = function (ev) { ev.preventDefault(); ev.stopImmediatePropagation(); };
+      grid.addEventListener('click', stop, true);
+      setTimeout(function () { grid.removeEventListener('click', stop, true); grid.classList.remove('is-dragging'); centerOn(cards[current()], true); }, 0);
+    });
+    grid.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    function reset() { centerOn(originals[0], false); paint(); }
+    rails.push({ grid: grid, originals: originals, centerOn: centerOn, reset: reset, paint: paint });
+    reset();
   });
-  grid.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  grid.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-});
-// L'éventail mène à l'outil : on fait défiler sa rangée jusqu'à lui
-document.querySelectorAll('.fan-card').forEach(function (a) {
-  a.addEventListener('click', function (e) {
-    var tool = document.getElementById(a.getAttribute('href').slice(1)); if (!tool) return;
-    e.preventDefault();
-    tool.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var grid = tool.parentElement;
-    grid.scrollTo({ left: tool.offsetLeft - grid.offsetLeft - 2, behavior: 'smooth' });
-    history.replaceState(null, '', '#' + tool.id);
+  window.addEventListener('resize', function () { rails.forEach(function (r) { r.reset(); }); });
+
+  // Amener un outil au centre de sa ligne (éventail, lien avec #outil)
+  function reveal(id, smooth) {
+    var tool = document.getElementById(id); if (!tool) return;
+    var r = rails.filter(function (x) { return x.originals.indexOf(tool) !== -1; })[0];
+    tool.closest('section').scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+    if (r) r.centerOn(tool, smooth);
+  }
+  document.querySelectorAll('.fan-card').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      reveal(id, true);
+      history.replaceState(null, '', '#' + id);
+    });
   });
-});
+  if (location.hash.length > 1) requestAnimationFrame(function () { reveal(location.hash.slice(1), false); });
+})();
 </script>
 <script data-goatcounter="https://vincentleroy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
