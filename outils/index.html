@@ -101,13 +101,14 @@ h2 {
 }
 .drawer-head p { margin: 0; color: var(--muted); font-size: 14px; }
 
-/* Une ligne par catégorie, en carrousel : l'outil du centre est net, les voisins s'estompent,
-   et la ligne tourne en boucle (on revient au premier outil après le dernier). */
+/* Une ligne par catégorie, en carrousel : trois outils nets au centre, ceux qui débordent s'estompent,
+   et la ligne tourne en boucle. Les catégories de trois outils ou moins restent posées, sans défiler.
+   Le bouton « Tout voir » remplace les carrousels par une grille. */
 .rail { position: relative; }
 .grid {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: min(400px, 42%);
+  grid-auto-columns: calc((100% - 36px) / 3.3);
   gap: 18px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -115,25 +116,32 @@ h2 {
   scrollbar-width: none;
   padding: 10px 0 18px;
   cursor: grab;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
 }
 .grid::-webkit-scrollbar { display: none; }
 .grid > .tool {
   scroll-snap-align: center;
   --d: 0;
-  transform: scale(calc(1 - var(--d) * .07));
-  filter: blur(calc(var(--d) * 2.2px)) saturate(calc(1 - var(--d) * .35));
-  opacity: calc(1 - var(--d) * .4);
+  transform: scale(calc(1 - var(--d) * .08));
+  filter: blur(calc(var(--d) * 2.4px)) saturate(calc(1 - var(--d) * .4));
+  opacity: calc(1 - var(--d) * .45);
   transition: border-color .15s ease, box-shadow .15s ease;
-  will-change: transform, filter;
 }
-.grid > .tool.is-center { box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tc) 80%, #000); }
-.grid > .tool:not(.is-center):hover { transform: scale(calc(1 - var(--d) * .07)); }
+.grid > .tool.is-far:hover { transform: scale(calc(1 - var(--d) * .08)); }
 .grid.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .grid.is-dragging .tool { pointer-events: none; }
-/* Une seule carte : pas de carrousel */
-.grid.is-single { justify-content: center; cursor: default; -webkit-mask-image: none; mask-image: none; }
+/* Trois outils ou moins, et vue « Tout voir » : grille posée, sans effet */
+.grid.is-static, .all .grid {
+  grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto;
+  overflow: visible; cursor: default; scroll-snap-type: none; padding: 0;
+  -webkit-mask-image: none; mask-image: none;
+}
+.grid.is-static > .tool, .all .grid > .tool { --d: 0 !important; filter: none; opacity: 1; transform: none; }
+.grid.is-static > .tool:hover, .all .grid > .tool:hover { transform: translateY(-3px); }
+.all .grid > .is-clone, .all .arrow { display: none; }
+@media (max-width: 900px) { .grid { grid-auto-columns: calc((100% - 18px) / 2.2); } .grid.is-static, .all .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-auto-columns: 80%; } .grid.is-static, .all .grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Flèches bien visibles, posées sur les bords de la ligne */
 .arrow {
@@ -147,14 +155,45 @@ h2 {
   transition: transform .15s ease, background .15s ease;
 }
 .arrow[hidden] { display: none; }
-.arrow.prev { left: 6px; }
-.arrow.next { right: 6px; }
+.arrow.prev { left: 2px; }
+.arrow.next { right: 2px; }
 .arrow:hover { transform: scale(1.08); background: var(--accent); color: #fff; }
 .arrow:active { transform: scale(.96); }
 .arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 600px) { .arrow { width: 42px; height: 42px; margin-top: -21px; } .grid { grid-auto-columns: 78%; } }
+@media (max-width: 600px) { .arrow { width: 42px; height: 42px; margin-top: -21px; } }
 @media (prefers-reduced-motion: reduce) { .grid > .tool { filter: none; transform: none; } }
+
+/* Sommaire : tous les outils d'un coup d'œil */
+.overview { margin-top: 52px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px 20px 18px; }
+.overview-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.overview-head h2 { font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.overview-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 24px; }
+.overview-cols h3 { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+.overview-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.overview-cols a {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  padding: 4px 6px; margin: 0 -6px; border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 14px;
+}
+.overview-cols a::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--tc); }
+.overview-cols a:hover { background: color-mix(in srgb, var(--tc) 12%, transparent); }
+.overview-cols a:focus-visible { outline: 2px solid var(--tc); outline-offset: 1px; }
+.overview-cols .t { font-weight: 600; line-height: 1.25; }
+.overview-cols .m { font: 500 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+@media (max-width: 900px) { .overview-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .overview-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bouton discret : défiler ou tout voir */
+.view { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+.view button {
+  width: 28px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 6px;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.view button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.view button:hover:not([aria-pressed="true"]) { color: var(--fg); }
+.view button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.view svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.tool.flash { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 50%, transparent); }
 .count { font: 500 12px var(--mono); color: var(--muted); }
 
 .tool {
@@ -402,6 +441,16 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
               <rect x="4" y="28.5" width="26" height="3" rx="1.5" stroke-width="1.4" stroke-dasharray="2 2"/>
             </svg></a></div>
     </div>
+    <nav class="overview" aria-labelledby="overview-title">
+      <div class="overview-head">
+        <h2 id="overview-title">Tous les outils</h2>
+        <div class="view" role="group" aria-label="Affichage des outils">
+          <button type="button" data-view="rows" aria-pressed="true" title="Défiler par catégorie" aria-label="Défiler par catégorie"><svg viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" rx="1.5"/><path d="M1.5 5v6M14.5 5v6"/></svg></button>
+          <button type="button" data-view="all" aria-pressed="false" title="Tout voir" aria-label="Tout voir"><svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></button>
+        </div>
+      </div>
+      <div class="overview-cols" id="overview"></div>
+    </nav>
   </header>
 
   <section aria-labelledby="atelier">
@@ -619,18 +668,35 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 })();
 </script>
 <script>
-// Carrousels : boucle infinie (copies des cartes avant et après), carte du centre nette,
-// voisines estompées, flèches, clavier, glisser à la souris. Le doigt et le pavé tactile défilent nativement.
+// Sommaire, bouton « défiler / tout voir », et carrousels : boucle infinie (copies des cartes avant et après),
+// trois cartes nettes, celles qui débordent estompées. Les catégories de 3 outils ou moins restent posées.
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
   var rails = [];
+
+  // --- Sommaire, construit à partir des cartes ---
+  var overview = document.getElementById('overview');
+  document.querySelectorAll('main section, body > div section').forEach(function (sec) {
+    var h2 = sec.querySelector('.drawer-head h2'); if (!h2 || !overview) return;
+    var col = document.createElement('div');
+    var items = Array.prototype.map.call(sec.querySelectorAll('.grid > .tool[id]'), function (t) {
+      var dur = t.querySelector('.facts li');
+      var durText = dur ? dur.textContent.replace(/^Durée\s*:\s*/, '').split(',')[0].trim() : '';
+      return '<li><a href="#' + t.id + '" style="--tc:' + t.style.getPropertyValue('--tc') + '"><span class="t">' +
+        t.querySelector('h3').textContent + '</span><span class="m">' + durText + '</span></a></li>';
+    }).join('');
+    col.innerHTML = '<h3>' + h2.textContent + '</h3><ul>' + items + '</ul>';
+    overview.appendChild(col);
+  });
+
+  // --- Carrousels ---
   document.querySelectorAll('.grid').forEach(function (grid) {
     var originals = Array.prototype.slice.call(grid.children);
     var n = originals.length;
     var rail = grid.parentElement;
     var prev = rail.querySelector('.arrow.prev'), next = rail.querySelector('.arrow.next');
-    if (n < 2) { grid.classList.add('is-single'); return; }
-    // copies : [copie][originaux][copie]
+    if (n <= 3) { grid.classList.add('is-static'); rails.push({ originals: originals, centerOn: function () {}, reset: function () {} }); return; }
     function clone(card) {
       var c = card.cloneNode(true);
       c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.classList.add('is-clone');
@@ -641,28 +707,32 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     after.forEach(function (c) { grid.appendChild(c); });
     prev.hidden = next.hidden = false;
     var cards = Array.prototype.slice.call(grid.children);
+    var all = function () { return root.classList.contains('all'); };
 
     function setWidth() { return originals[0].offsetLeft - before[0].offsetLeft; }
     function centerLeft(card) { return card.offsetLeft - grid.offsetLeft + card.offsetWidth / 2 - grid.clientWidth / 2; }
     function jump(left) { grid.style.scrollSnapType = 'none'; grid.scrollLeft = left; requestAnimationFrame(function () { grid.style.scrollSnapType = ''; }); }
-    function centerOn(card, smooth) { grid.scrollTo({ left: centerLeft(card), behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+    function centerOn(card, smooth) { if (!all()) grid.scrollTo({ left: centerLeft(card), behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
     function current() {
       var mid = grid.scrollLeft + grid.clientWidth / 2 + grid.offsetLeft, best = 0, bestD = Infinity;
       cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
       return best;
     }
-    // Garde la vue dans les originaux : si on est sur une copie, on saute d'une longueur de jeu
     function wrap() {
+      if (all()) return;
       var i = current();
       if (i < n) jump(grid.scrollLeft + setWidth());
       else if (i >= 2 * n) jump(grid.scrollLeft - setWidth());
     }
+    // Les trois cartes du milieu restent nettes ; l'effet ne touche que celles qui débordent
     function paint() {
+      if (all()) return;
       var mid = grid.scrollLeft + grid.clientWidth / 2 + grid.offsetLeft;
       cards.forEach(function (c) {
-        var d = Math.min(1.6, Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 18));
-        c.style.setProperty('--d', d.toFixed(3));
-        c.classList.toggle('is-center', d < .5);
+        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 18);
+        var f = Math.min(1.4, Math.max(0, d - 1.05) * 1.6);
+        c.style.setProperty('--d', f.toFixed(3));
+        c.classList.toggle('is-far', f > .15);
       });
     }
     var raf = 0, idle = 0;
@@ -674,17 +744,17 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });
     grid.addEventListener('keydown', function (e) {
+      if (all()) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
     });
-    // Un clic sur une carte de côté la ramène au centre au lieu d'ouvrir l'outil
+    // Un clic sur une carte estompée la ramène vers le centre au lieu d'ouvrir l'outil
     grid.addEventListener('click', function (e) {
       var card = e.target.closest('.tool');
-      if (card && !card.classList.contains('is-center')) { e.preventDefault(); centerOn(card, true); }
+      if (card && card.classList.contains('is-far') && !all()) { e.preventDefault(); centerOn(card, true); }
     });
-    // Glisser à la souris
     var startX = 0, startLeft = 0, down = false, moved = false;
     grid.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (all() || e.pointerType !== 'mouse' || e.button !== 0) return;
       down = true; moved = false; startX = e.clientX; startLeft = grid.scrollLeft;
     });
     window.addEventListener('pointermove', function (e) {
@@ -701,21 +771,33 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       setTimeout(function () { grid.removeEventListener('click', stop, true); grid.classList.remove('is-dragging'); centerOn(cards[current()], true); }, 0);
     });
     grid.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-    function reset() { centerOn(originals[0], false); paint(); }
-    rails.push({ grid: grid, originals: originals, centerOn: centerOn, reset: reset, paint: paint });
-    reset();
+    function reset() { centerOn(originals[1], false); paint(); }
+    rails.push({ originals: originals, centerOn: centerOn, reset: reset });
   });
-  window.addEventListener('resize', function () { rails.forEach(function (r) { r.reset(); }); });
 
-  // Amener un outil au centre de sa ligne (éventail, lien avec #outil)
+  // --- Défiler ou tout voir (retenu dans le navigateur) ---
+  var buttons = document.querySelectorAll('.view button');
+  function setView(v) {
+    root.classList.toggle('all', v === 'all');
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+    try { localStorage.setItem('outils.vue', v); } catch (e) {}
+    if (v !== 'all') requestAnimationFrame(function () { rails.forEach(function (r) { r.reset(); }); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+  var saved = 'rows'; try { saved = localStorage.getItem('outils.vue') || 'rows'; } catch (e) {}
+  setView(saved);
+  window.addEventListener('resize', function () { if (!root.classList.contains('all')) rails.forEach(function (r) { r.reset(); }); });
+
+  // --- Amener un outil à l'écran (sommaire, éventail, lien #outil) ---
   function reveal(id, smooth) {
     var tool = document.getElementById(id); if (!tool) return;
     var r = rails.filter(function (x) { return x.originals.indexOf(tool) !== -1; })[0];
-    tool.closest('section').scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+    var target = root.classList.contains('all') || (r && r.originals.length <= 3) ? tool : tool.closest('section');
+    target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: target === tool ? 'center' : 'start' });
     if (r) r.centerOn(tool, smooth);
+    tool.classList.add('flash'); setTimeout(function () { tool.classList.remove('flash'); }, 1600);
   }
-  document.querySelectorAll('.fan-card').forEach(function (a) {
+  document.querySelectorAll('.fan-card, .overview-cols a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var id = a.getAttribute('href').slice(1);
