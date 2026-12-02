@@ -205,6 +205,23 @@ h2 {
 @media (max-width: 900px) { .overview-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .overview-cols { grid-template-columns: minmax(0, 1fr); } }
 
+/* Récap repliable */
+.overview { transition: padding .2s ease; }
+.overview:has(.overview-cols[hidden]) { padding-bottom: 14px; }
+.overview:has(.overview-cols[hidden]) .overview-head { margin-bottom: 0; }
+.recap-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg);
+  font: 600 13px var(--body); padding: 5px 12px 5px 14px; cursor: pointer;
+}
+.recap-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.recap-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.recap-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.recap-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.recap-toggle .when-open, .recap-toggle[aria-expanded="true"] .when-closed { display: none; }
+.recap-toggle[aria-expanded="true"] .when-open { display: inline; }
+.overview-cols[hidden] { display: none; }
+
 /* Bouton discret : défiler ou tout voir */
 .view { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
 .view button {
@@ -377,12 +394,16 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <nav class="overview" aria-labelledby="overview-title">
       <div class="overview-head">
         <h2 id="overview-title">Tous les outils</h2>
+        <button type="button" class="recap-toggle" id="recap-toggle" aria-expanded="false" aria-controls="overview">
+          <span class="when-closed">Voir le récap en un coup d'œil</span><span class="when-open">Masquer le récap</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
         <div class="view" role="group" aria-label="Affichage des outils">
           <button type="button" data-view="all" aria-pressed="true" title="Tout voir" aria-label="Tout voir"><svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></button>
           <button type="button" data-view="rows" aria-pressed="false" title="Défiler par catégorie" aria-label="Défiler par catégorie"><svg viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" rx="1.5"/><path d="M1.5 5v6M14.5 5v6"/></svg></button>
         </div>
       </div>
-      <div class="overview-cols" id="overview"></div>
+      <div class="overview-cols" id="overview" hidden></div>
     </nav>
   </header>
 
@@ -623,6 +644,17 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     col.innerHTML = '<h3>' + h2.textContent + '</h3><ul>' + items + '</ul>';
     overview.appendChild(col);
   });
+
+  // --- Récap repliable (fermé par défaut, choix retenu) ---
+  var recapBtn = document.getElementById('recap-toggle');
+  function setRecap(open) {
+    overview.hidden = !open;
+    recapBtn.setAttribute('aria-expanded', String(open));
+    try { localStorage.setItem('outils.recap', open ? 'ouvert' : 'ferme'); } catch (e) {}
+  }
+  var recapSaved = 'ferme'; try { recapSaved = localStorage.getItem('outils.recap') || 'ferme'; } catch (e) {}
+  setRecap(recapSaved === 'ouvert');
+  recapBtn.addEventListener('click', function () { setRecap(overview.hidden); });
 
   // --- Carrousels ---
   document.querySelectorAll('.grid').forEach(function (grid) {
