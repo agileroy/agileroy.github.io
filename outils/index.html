@@ -290,12 +290,11 @@ h2 {
 /* En-tête : éventail des outils */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
 .hero-text { display: grid; gap: 14px; }
-/* Petit picto : un éventail fixe de cartes aux couleurs des outils, purement décoratif */
-.picto { position: relative; width: 132px; height: 96px; margin-right: 14px; }
-.picto i { position: absolute; left: 50%; bottom: 6px; width: 40px; height: 56px; margin-left: -20px; border-radius: 7px;
-  background: var(--tc); box-shadow: 0 4px 10px -6px rgba(23, 32, 51, .6), inset 0 0 0 2px color-mix(in srgb, #fff 22%, transparent);
-  transform-origin: 50% 170%; transform: rotate(var(--r)); }
-@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .picto { display: none; } }
+/* Petite vidéo en boucle : l'éventail des outils s'ouvre, quelques outils passent au premier plan (décoratif, muet) */
+.hero-video { width: 288px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0f1530;
+  box-shadow: 0 14px 28px -18px rgba(23, 32, 51, .7), 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); }
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-video { display: none; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .body { display: grid; gap: 10px; min-width: 0; align-content: start; }
 h3 {
@@ -388,7 +387,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Sans compte ni inscription</li>
         </ul>
       </div>
-      <div class="picto" aria-hidden="true"><i style="--tc:#2F5D50;--r:-24deg"></i><i style="--tc:#E09A00;--r:-12deg"></i><i style="--tc:#C8203F;--r:0deg"></i><i style="--tc:#0078BF;--r:12deg"></i><i style="--tc:#059669;--r:24deg"></i></div>
+      <div class="hero-video" aria-hidden="true"><video id="hero-video" src="video/boite-a-outils.mp4" poster="video/boite-a-outils.jpg" width="320" height="180" muted loop playsinline preload="metadata"></video></div>
     </div>
     <nav class="overview" aria-labelledby="overview-title">
       <div class="overview-head">
@@ -820,5 +819,14 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 })();
 </script>
 <script data-goatcounter="https://vincentleroy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(() => {
+  const v = document.getElementById('hero-video');
+  if (!v) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 760px)');
+  const sync = () => { if (calm.matches || narrow.matches) v.pause(); else v.play().catch(() => {}); };
+  calm.addEventListener('change', sync); narrow.addEventListener('change', sync); sync();
+})();
+</script>
 </body>
 </html>
