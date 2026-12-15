@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>Boîte à outils agile</title>
-<meta name="description" content="17 outils gratuits pour les équipes agiles : rituels (ROTI, météo, poker planning), coaching, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
+<meta name="description" content="17 outils gratuits pour les équipes agiles : outils pour chaque sprint (ROTI, météo, poker planning), confiance et motivation, management, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
 <meta property="og:title" content="Boîte à outils agile">
-<meta property="og:description" content="17 outils gratuits pour les équipes agiles : rituels (ROTI, météo, poker planning), coaching, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
+<meta property="og:description" content="17 outils gratuits pour les équipes agiles : outils pour chaque sprint (ROTI, météo, poker planning), confiance et motivation, management, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agileroy.github.io/outils/">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-/* Layout : en-tête avec l'éventail des outils, puis quatre tiroirs (atelier, progresser, pilotage, formation).
+/* Layout : en-tête avec l'éventail des outils, puis cinq tiroirs par besoin (au fil du sprint, confiance, manager, Scrum, flux et produit).
    Chaque outil a sa couleur (--tc), un aperçu illustré et les mêmes repères : durée, pour qui, format. */
 :root {
   --bg: #EEF1F6;
@@ -192,7 +192,7 @@ h2 {
 .overview { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px 20px 18px; }
 .overview-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .overview-head h2 { font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.overview-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 24px; }
+.overview-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 24px; }
 .overview-cols h3 { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 .overview-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .overview-cols a {
@@ -410,16 +410,16 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </header>
 
   <main>
-  <section aria-labelledby="atelier">
+  <section aria-labelledby="sprint">
     <div class="drawer-head">
-      <h2 id="atelier">En atelier</h2>
-      <p>Pendant les cérémonies, avec toute l'équipe</p>
+      <h2 id="sprint">Au fil du sprint</h2>
+      <p>Estimer, faire le point, conclure une réunion : avec toute l'équipe</p>
       <span class="count">5 outils</span>
     </div>
     <div class="rail">
-      <button type="button" class="arrow prev" aria-controls="grid-atelier" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="arrow next" aria-controls="grid-atelier" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="grid" id="grid-atelier" tabindex="0" aria-label="Outils">
+      <button type="button" class="arrow prev" aria-controls="grid-sprint" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-sprint" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-sprint" tabindex="0" aria-label="Outils">
       <a class="tool" id="poker-planning" data-pitch="Estimer le backlog ensemble" href="https://agileroy.github.io/poker-planning/" target="_blank" rel="noopener" style="--tc:#2F5D50">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-16 118 118)"><rect x="92" y="34" width="52" height="76" rx="7" class="w sh"/><text x="118" y="83" class="cnum">3</text><rect x="98" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(-6 158 118)"><rect x="132" y="34" width="52" height="76" rx="7" class="w sh"/><text x="158" y="83" class="cnum">5</text><rect x="138" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(5 198 118)"><rect x="172" y="34" width="52" height="76" rx="7" class="w sh"/><text x="198" y="83" class="cnum">8</text><rect x="178" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(15 238 118)"><rect x="212" y="34" width="52" height="76" rx="7" class="w sh"/><text x="238" y="83" class="cnum">✂</text><rect x="218" y="40" width="40" height="5" rx="2.5" class="cs"/></g><g transform="rotate(-24 70 100)"><rect x="44" y="44" width="52" height="76" rx="7" class="c sh"/><path d="M52 52h36v60H52z" class="lw" /></g></svg></div>
         <div class="body">
@@ -430,18 +430,6 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
-
-      <a class="tool" id="wheel-of-chance" data-pitch="Tirer au sort qui commence" href="https://agileroy.github.io/wheel-of-chance/" target="_blank" rel="noopener" style="--tc:#0078BF">
-        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><circle cx="160" cy="70" r="58" class="w sh"/><path d="M160 70L160.0 18.0A52 52 0 0 1 196.8 33.2z" class="cs"/><path d="M160 70L196.8 33.2A52 52 0 0 1 212.0 70.0z" class="c"/><path d="M160 70L212.0 70.0A52 52 0 0 1 196.8 106.8z" class="cs"/><path d="M160 70L196.8 106.8A52 52 0 0 1 160.0 122.0z" class="c"/><path d="M160 70L160.0 122.0A52 52 0 0 1 123.2 106.8z" class="cs"/><path d="M160 70L123.2 106.8A52 52 0 0 1 108.0 70.0z" class="c"/><path d="M160 70L108.0 70.0A52 52 0 0 1 123.2 33.2z" class="cs"/><path d="M160 70L123.2 33.2A52 52 0 0 1 160.0 18.0z" class="c"/><circle cx="160" cy="70" r="9" class="w"/><circle cx="160" cy="70" r="4" class="k"/><path d="M152 6h16l-8 16z" class="k"/><rect x="70" y="30" width="6" height="10" rx="1" transform="rotate(20 70 30)" class="c"/><rect x="92" y="90" width="6" height="10" rx="1" transform="rotate(-30 92 90)" class="cs"/><rect x="240" y="34" width="6" height="10" rx="1" transform="rotate(40 240 34)" class="cs"/><rect x="258" y="88" width="6" height="10" rx="1" transform="rotate(-15 258 88)" class="c"/><rect x="222" y="108" width="6" height="10" rx="1" transform="rotate(60 222 108)" class="c"/><rect x="84" y="58" width="6" height="10" rx="1" transform="rotate(70 84 58)" class="k o4"/></svg></div>
-        <div class="body">
-          <h3>Roue de la chance</h3>
-          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>1 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>L'équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
-          <p>Tire au sort qui anime la prochaine réunion, équipe par équipe. Garde la trace de qui est déjà passé et relance si quelqu'un est absent.</p>
-          <div class="chips"><span class="chip">multi-équipes</span><span class="chip">historique</span></div>
-          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
-        </div>
-      </a>
-
       <a class="tool" id="meteo-sprint" data-pitch="L'humeur de l'équipe pour ouvrir la rétro" href="https://agileroy.github.io/meteo-sprint/" target="_blank" rel="noopener" style="--tc:#E09A00">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><circle cx="128" cy="52" r="22" class="c"/><path d="M158.0 52.0L166.0 52.0" class="lc" stroke-width="4"/><path d="M149.2 73.2L154.9 78.9" class="lc" stroke-width="4"/><path d="M128.0 82.0L128.0 90.0" class="lc" stroke-width="4"/><path d="M106.8 73.2L101.1 78.9" class="lc" stroke-width="4"/><path d="M98.0 52.0L90.0 52.0" class="lc" stroke-width="4"/><path d="M106.8 30.8L101.1 25.1" class="lc" stroke-width="4"/><path d="M128.0 22.0L128.0 14.0" class="lc" stroke-width="4"/><path d="M149.2 30.8L154.9 25.1" class="lc" stroke-width="4"/><path d="M146 92a18 18 0 0 1 4-35 26 26 0 0 1 50-6 20 20 0 0 1 6 41z" class="w sh"/><rect x="224" y="94" width="10" height="14" rx="2" class="cs"/><rect x="238" y="78" width="10" height="30" rx="2" class="c"/><rect x="252" y="86" width="10" height="22" rx="2" class="cs"/><rect x="266" y="99" width="10" height="9" rx="2" class="cs"/><rect x="280" y="104" width="10" height="4" rx="2" class="cs"/><path d="M220 110h76" class="ln o4" stroke-width="1.5"/></svg></div>
         <div class="body">
@@ -452,18 +440,6 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
-
-      <a class="tool" id="quizz" data-pitch="Un quiz pour lancer la rétro" href="https://agileroy.github.io/quizz/" target="_blank" rel="noopener" style="--tc:#FF4F8B">
-        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M34 22h60a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H66l-16 14V68H34a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" class="c sh"/><path d="M55 37a9 9 0 1 1 13.5 7.8c-2.6 1.4-4 3.2-4 5.7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="64.5" cy="59" r="3" fill="#fff"/><rect x="126" y="16" width="168" height="22" rx="6" class="w sh"/><rect x="131" y="20" width="14" height="14" rx="4" class="cs"/><text x="138" y="31" text-anchor="middle" class="tiny">A</text><rect x="152" y="25" width="80" height="4" rx="2" class="m o4"/><rect x="126" y="44" width="168" height="22" rx="6" class="w sh"/><rect x="126" y="44" width="168" height="22" rx="6" fill="none" stroke="var(--tc)" stroke-width="2"/><rect x="131" y="48" width="14" height="14" rx="4" class="c"/><text x="138" y="59" text-anchor="middle" class="tinyw">B</text><rect x="152" y="53" width="96" height="4" rx="2" class="k o5"/><path d="M276 55l4 4 8-8" class="lc" stroke-width="2.5"/><rect x="126" y="72" width="168" height="22" rx="6" class="w sh"/><rect x="131" y="76" width="14" height="14" rx="4" class="cs"/><text x="138" y="87" text-anchor="middle" class="tiny">C</text><rect x="152" y="81" width="64" height="4" rx="2" class="m o4"/><rect x="126" y="100" width="168" height="22" rx="6" class="w sh"/><rect x="131" y="104" width="14" height="14" rx="4" class="cs"/><text x="138" y="115" text-anchor="middle" class="tiny">D</text><rect x="152" y="109" width="72" height="4" rx="2" class="m o4"/><text x="64" y="112" text-anchor="middle" class="cnum">+850</text></svg></div>
-        <div class="body">
-          <h3>Quiz</h3>
-          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 10 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>L'équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
-          <p>Un quiz à choix multiples pour briser la glace : chacun répond depuis son poste, plus vite et plus juste on répond, plus on marque. Classement à chaque question, podium à la fin.</p>
-          <div class="chips"><span class="chip">ice breaker</span><span class="chip">thèmes Excel</span></div>
-          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
-        </div>
-      </a>
-
       <a class="tool" id="roti" data-pitch="Noter l'utilité d'une réunion" href="https://agileroy.github.io/roti/" target="_blank" rel="noopener" style="--tc:#7A4CC2">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><polygon points="64.0,38.0 69.3,50.7 83.0,51.8 72.6,60.8 75.8,74.2 64.0,67.0 52.2,74.2 55.4,60.8 45.0,51.8 58.7,50.7" class="c"/><polygon points="112.0,38.0 117.3,50.7 131.0,51.8 120.6,60.8 123.8,74.2 112.0,67.0 100.2,74.2 103.4,60.8 93.0,51.8 106.7,50.7" class="c"/><polygon points="160.0,38.0 165.3,50.7 179.0,51.8 168.6,60.8 171.8,74.2 160.0,67.0 148.2,74.2 151.4,60.8 141.0,51.8 154.7,50.7" class="c"/><polygon points="208.0,38.0 213.3,50.7 227.0,51.8 216.6,60.8 219.8,74.2 208.0,67.0 196.2,74.2 199.4,60.8 189.0,51.8 202.7,50.7" class="c"/><polygon points="256.0,38.0 261.3,50.7 275.0,51.8 264.6,60.8 267.8,74.2 256.0,67.0 244.2,74.2 247.4,60.8 237.0,51.8 250.7,50.7" class="cs"/><text x="160" y="116" class="big">3,8 / 5</text></svg></div>
         <div class="body">
@@ -474,42 +450,40 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
+      <a class="tool" id="wheel-of-chance" data-pitch="Tirer au sort qui commence" href="https://agileroy.github.io/wheel-of-chance/" target="_blank" rel="noopener" style="--tc:#0078BF">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><circle cx="160" cy="70" r="58" class="w sh"/><path d="M160 70L160.0 18.0A52 52 0 0 1 196.8 33.2z" class="cs"/><path d="M160 70L196.8 33.2A52 52 0 0 1 212.0 70.0z" class="c"/><path d="M160 70L212.0 70.0A52 52 0 0 1 196.8 106.8z" class="cs"/><path d="M160 70L196.8 106.8A52 52 0 0 1 160.0 122.0z" class="c"/><path d="M160 70L160.0 122.0A52 52 0 0 1 123.2 106.8z" class="cs"/><path d="M160 70L123.2 106.8A52 52 0 0 1 108.0 70.0z" class="c"/><path d="M160 70L108.0 70.0A52 52 0 0 1 123.2 33.2z" class="cs"/><path d="M160 70L123.2 33.2A52 52 0 0 1 160.0 18.0z" class="c"/><circle cx="160" cy="70" r="9" class="w"/><circle cx="160" cy="70" r="4" class="k"/><path d="M152 6h16l-8 16z" class="k"/><rect x="70" y="30" width="6" height="10" rx="1" transform="rotate(20 70 30)" class="c"/><rect x="92" y="90" width="6" height="10" rx="1" transform="rotate(-30 92 90)" class="cs"/><rect x="240" y="34" width="6" height="10" rx="1" transform="rotate(40 240 34)" class="cs"/><rect x="258" y="88" width="6" height="10" rx="1" transform="rotate(-15 258 88)" class="c"/><rect x="222" y="108" width="6" height="10" rx="1" transform="rotate(60 222 108)" class="c"/><rect x="84" y="58" width="6" height="10" rx="1" transform="rotate(70 84 58)" class="k o4"/></svg></div>
+        <div class="body">
+          <h3>Roue de la chance</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>1 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>L'équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
+          <p>Tire au sort qui anime la prochaine réunion, équipe par équipe. Garde la trace de qui est déjà passé et relance si quelqu'un est absent.</p>
+          <div class="chips"><span class="chip">multi-équipes</span><span class="chip">historique</span></div>
+          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
+        </div>
+      </a>
+      <a class="tool" id="quizz" data-pitch="Un quiz pour lancer la rétro" href="https://agileroy.github.io/quizz/" target="_blank" rel="noopener" style="--tc:#FF4F8B">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M34 22h60a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H66l-16 14V68H34a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" class="c sh"/><path d="M55 37a9 9 0 1 1 13.5 7.8c-2.6 1.4-4 3.2-4 5.7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="64.5" cy="59" r="3" fill="#fff"/><rect x="126" y="16" width="168" height="22" rx="6" class="w sh"/><rect x="131" y="20" width="14" height="14" rx="4" class="cs"/><text x="138" y="31" text-anchor="middle" class="tiny">A</text><rect x="152" y="25" width="80" height="4" rx="2" class="m o4"/><rect x="126" y="44" width="168" height="22" rx="6" class="w sh"/><rect x="126" y="44" width="168" height="22" rx="6" fill="none" stroke="var(--tc)" stroke-width="2"/><rect x="131" y="48" width="14" height="14" rx="4" class="c"/><text x="138" y="59" text-anchor="middle" class="tinyw">B</text><rect x="152" y="53" width="96" height="4" rx="2" class="k o5"/><path d="M276 55l4 4 8-8" class="lc" stroke-width="2.5"/><rect x="126" y="72" width="168" height="22" rx="6" class="w sh"/><rect x="131" y="76" width="14" height="14" rx="4" class="cs"/><text x="138" y="87" text-anchor="middle" class="tiny">C</text><rect x="152" y="81" width="64" height="4" rx="2" class="m o4"/><rect x="126" y="100" width="168" height="22" rx="6" class="w sh"/><rect x="131" y="104" width="14" height="14" rx="4" class="cs"/><text x="138" y="115" text-anchor="middle" class="tiny">D</text><rect x="152" y="109" width="72" height="4" rx="2" class="m o4"/><text x="64" y="112" text-anchor="middle" class="cnum">+850</text></svg></div>
+        <div class="body">
+          <h3>Quiz</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 10 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>L'équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
+          <p>Un quiz à choix multiples pour briser la glace : chacun répond depuis son poste, plus vite et plus juste on répond, plus on marque. Classement à chaque question, podium à la fin.</p>
+          <div class="chips"><span class="chip">ice breaker</span><span class="chip">thèmes Excel</span></div>
+          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
+        </div>
+      </a>
+      </div>
     </div>
-</div>
   </section>
 
-  <section aria-labelledby="progresser">
+  <section aria-labelledby="confiance">
     <div class="drawer-head">
-      <h2 id="progresser">Progresser</h2>
-      <p>Faire le point avec une personne, ou avec toute l'équipe</p>
-      <span class="count">4 outils</span>
+      <h2 id="confiance">Confiance et motivation</h2>
+      <p>Ce qui fait parler l'équipe d'elle-même</p>
+      <span class="count">3 outils</span>
     </div>
     <div class="rail">
-      <button type="button" class="arrow prev" aria-controls="grid-progresser" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="arrow next" aria-controls="grid-progresser" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="grid" id="grid-progresser" tabindex="0" aria-label="Outils">
-      <a class="tool" id="moving-motivators" data-pitch="Comprendre ce qui motive chacun" href="https://agileroy.github.io/moving-motivators/" target="_blank" rel="noopener" style="--tc:#E0782B">
-        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M24 70h272" class="ln o4" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="34" y="66" width="30" height="44" rx="5" class="cs sh"/><rect x="72" y="34" width="30" height="44" rx="5" class="c sh"/><rect x="110" y="54" width="30" height="44" rx="5" class="cs sh"/><rect x="148" y="24" width="30" height="44" rx="5" class="c sh"/><rect x="186" y="60" width="30" height="44" rx="5" class="cs sh"/><rect x="224" y="42" width="30" height="44" rx="5" class="c sh"/><rect x="262" y="68" width="30" height="44" rx="5" class="cs sh"/></svg></div>
-        <div class="body">
-          <h3>Moving Motivators</h3>
-          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>30 à 90 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul ou en équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
-          <p>Classer dix motivations par importance, puis voir comment un changement les touche. Seul ou en équipe, avec une vue d'ensemble en direct.</p>
-          <div class="chips"><span class="chip">Management 3.0</span><span class="chip">FR · EN</span></div>
-          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
-        </div>
-      </a>
-
-      <a class="tool" id="manager-fears" data-pitch="Nommer les craintes d'un manager qui lâche prise" href="https://agileroy.github.io/manager-fears/" target="_blank" rel="noopener" style="--tc:#C8203F">
-        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-12 128 128)"><rect x="96" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="96" y="14" width="64" height="16" rx="6" fill="#FFC73A"/><rect x="96" y="24" width="64" height="6" fill="#FFC73A"/><image href="https://agileroy.github.io/manager-fears/img/cards/control.webp" x="102" y="34" width="52" height="52"/></g><g transform="rotate(0 174 128)"><rect x="142" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="142" y="14" width="64" height="16" rx="6" fill="#D74760"/><rect x="142" y="24" width="64" height="6" fill="#D74760"/><image href="https://agileroy.github.io/manager-fears/img/cards/accountability.webp" x="148" y="34" width="52" height="52"/></g><g transform="rotate(12 220 128)"><rect x="188" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="188" y="14" width="64" height="16" rx="6" fill="#41A1D1"/><rect x="188" y="24" width="64" height="6" fill="#41A1D1"/><image href="https://agileroy.github.io/manager-fears/img/cards/arbitration.webp" x="194" y="34" width="52" height="52"/></g></svg></div>
-        <div class="body">
-          <h3>Managers Fears</h3>
-          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>30 à 120 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul, entre managers ou avec l'équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
-          <p>Dix cartes pour nommer les craintes d'un manager qui lâche prise, voir ce qui les renforce et choisir une action. Seul, entre managers ou avec l'équipe.</p>
-          <div class="chips"><span class="chip">Jean-Christophe Pagès</span><span class="chip">FR · EN</span></div>
-          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
-        </div>
-      </a>
-
+      <button type="button" class="arrow prev" aria-controls="grid-confiance" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-confiance" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-confiance" tabindex="0" aria-label="Outils">
       <a class="tool" id="fearless-teams" data-pitch="Développer la sécurité psychologique de l'équipe" href="https://agileroy.github.io/fearless-teams/" target="_blank" rel="noopener" style="--tc:#CD1F45">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-15 105 128)"><rect x="73" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="73" y="14" width="64" height="16" rx="6" fill="#D74760"/><rect x="73" y="24" width="64" height="6" fill="#D74760"/><image href="https://agileroy.github.io/fearless-teams/img/cards/passion.webp" x="79" y="34" width="52" height="52"/></g><g transform="rotate(-5 151 128)"><rect x="119" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="119" y="14" width="64" height="16" rx="6" fill="#FF9136"/><rect x="119" y="24" width="64" height="6" fill="#FF9136"/><image href="https://agileroy.github.io/fearless-teams/img/cards/curiosite.webp" x="125" y="34" width="52" height="52"/></g><g transform="rotate(5 197 128)"><rect x="165" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="165" y="14" width="64" height="16" rx="6" fill="#1FB09D"/><rect x="165" y="24" width="64" height="6" fill="#1FB09D"/><image href="https://agileroy.github.io/fearless-teams/img/cards/ecoute.webp" x="171" y="34" width="52" height="52"/></g><g transform="rotate(15 243 128)"><rect x="211" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="211" y="14" width="64" height="16" rx="6" fill="#B15391"/><rect x="211" y="24" width="64" height="6" fill="#B15391"/><image href="https://agileroy.github.io/fearless-teams/img/cards/gratitude.webp" x="217" y="34" width="52" height="52"/></g></svg></div>
         <div class="body">
@@ -520,7 +494,50 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
+      <a class="tool" id="moving-motivators" data-pitch="Comprendre ce qui motive chacun" href="https://agileroy.github.io/moving-motivators/" target="_blank" rel="noopener" style="--tc:#E0782B">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M24 70h272" class="ln o4" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="34" y="66" width="30" height="44" rx="5" class="cs sh"/><rect x="72" y="34" width="30" height="44" rx="5" class="c sh"/><rect x="110" y="54" width="30" height="44" rx="5" class="cs sh"/><rect x="148" y="24" width="30" height="44" rx="5" class="c sh"/><rect x="186" y="60" width="30" height="44" rx="5" class="cs sh"/><rect x="224" y="42" width="30" height="44" rx="5" class="c sh"/><rect x="262" y="68" width="30" height="44" rx="5" class="cs sh"/></svg></div>
+        <div class="body">
+          <h3>Moving Motivators</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>30 à 90 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul ou en équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
+          <p>Classer dix motivations par importance, puis voir comment un changement les touche. Seul ou en équipe, avec une vue d'ensemble en direct.</p>
+          <div class="chips"><span class="chip">Management 3.0</span><span class="chip">FR · EN</span></div>
+          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
+        </div>
+      </a>
+      <a class="tool" id="jeu-5-carres" data-pitch="Casse-têtes à résoudre seul ou en équipe" href="https://agileroy.github.io/casse-tetes/" target="_blank" rel="noopener" style="--tc:#B7791F">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M18 58L40 58L18 80z" class="c sh"/><path d="M40 80L62 80L62 102L40 102z" class="cs sh"/><path d="M40 58L62 58L62 80L40 80L40 102L18 102L18 80z" class="c sh"/><path d="M78 58L100 58L100 80L78 102z" class="cs sh"/><path d="M100 58L122 58L122 102L100 80z" class="c sh"/><path d="M78 102L100 80L122 102z" class="cs sh"/><path d="M138 58L182 58L138 102z" class="c sh"/><path d="M182 58L182 80L160 102L138 102z" class="cs sh"/><path d="M202 26L202 48L180 48z" class="c sh" transform="rotate(-18 194 41)"/><path d="M198 58L220 58L198 80z" class="cs sh"/><path d="M242 80L242 102L220 102z" class="c sh"/><path d="M220 58L242 58L242 80L220 102L198 102L198 80z" class="cs sh"/><path d="M258 58L280 58L258 102z" class="c sh"/><path d="M280 58L280 102L258 102z" class="cs sh"/><path d="M280 58L302 58L302 102L280 102z" class="c sh"/></svg></div>
+        <div class="body">
+          <h3>Casse-têtes, seul ou en équipe</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 40 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul, ou en équipes de 5</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance, ou en salle</li></ul>
+          <p>Deux casse-têtes à résoudre. En équipe, le jeu des 5 carrés : aucun mot, on ne peut que donner ses pièces. Seul, les mulets de Sam Loyd, l’énigme de 1858.</p>
+          <div class="chips"><span class="chip">coopération</span><span class="chip">casse-tête</span><span class="chip">temps réel</span></div>
+          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
+        </div>
+      </a>
+      </div>
+    </div>
+  </section>
 
+  <section aria-labelledby="piloter">
+    <div class="drawer-head">
+      <h2 id="piloter">Manager et piloter</h2>
+      <p>Pour le manager ou le PO : craintes, compétences, délais</p>
+      <span class="count">3 outils</span>
+    </div>
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-piloter" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-piloter" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-piloter" tabindex="0" aria-label="Outils">
+      <a class="tool" id="manager-fears" data-pitch="Nommer les craintes d'un manager qui lâche prise" href="https://agileroy.github.io/manager-fears/" target="_blank" rel="noopener" style="--tc:#C8203F">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-12 128 128)"><rect x="96" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="96" y="14" width="64" height="16" rx="6" fill="#FFC73A"/><rect x="96" y="24" width="64" height="6" fill="#FFC73A"/><image href="https://agileroy.github.io/manager-fears/img/cards/control.webp" x="102" y="34" width="52" height="52"/></g><g transform="rotate(0 174 128)"><rect x="142" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="142" y="14" width="64" height="16" rx="6" fill="#D74760"/><rect x="142" y="24" width="64" height="6" fill="#D74760"/><image href="https://agileroy.github.io/manager-fears/img/cards/accountability.webp" x="148" y="34" width="52" height="52"/></g><g transform="rotate(12 220 128)"><rect x="188" y="14" width="64" height="92" rx="6" class="paper sh"/><rect x="188" y="14" width="64" height="16" rx="6" fill="#41A1D1"/><rect x="188" y="24" width="64" height="6" fill="#41A1D1"/><image href="https://agileroy.github.io/manager-fears/img/cards/arbitration.webp" x="194" y="34" width="52" height="52"/></g></svg></div>
+        <div class="body">
+          <h3>Managers Fears</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>30 à 120 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul, entre managers ou avec l'équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
+          <p>Dix cartes pour nommer les craintes d'un manager qui lâche prise, voir ce qui les renforce et choisir une action. Seul, entre managers ou avec l'équipe.</p>
+          <div class="chips"><span class="chip">Jean-Christophe Pagès</span><span class="chip">FR · EN</span></div>
+          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
+        </div>
+      </a>
       <a class="tool" id="matrice-competences" data-pitch="Cartographier les compétences de l'équipe" href="https://agileroy.github.io/matrice-competences/" target="_blank" rel="noopener" style="--tc:#0F8B8D">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><rect x="104" y="24" width="16" height="16" rx="3" class="c"/><rect x="124" y="24" width="16" height="16" rx="3" class="c o6"/><rect x="144" y="24" width="16" height="16" rx="3" class="m o2"/><rect x="164" y="24" width="16" height="16" rx="3" class="cs"/><rect x="184" y="24" width="16" height="16" rx="3" class="c"/><rect x="204" y="24" width="16" height="16" rx="3" class="c o6"/><rect x="50" y="28" width="40" height="8" rx="4" class="m o3"/><rect x="104" y="46" width="16" height="16" rx="3" class="cs"/><rect x="124" y="46" width="16" height="16" rx="3" class="c"/><rect x="144" y="46" width="16" height="16" rx="3" class="c o6"/><rect x="164" y="46" width="16" height="16" rx="3" class="c o6"/><rect x="184" y="46" width="16" height="16" rx="3" class="m o2"/><rect x="204" y="46" width="16" height="16" rx="3" class="cs"/><rect x="50" y="50" width="40" height="8" rx="4" class="m o3"/><rect x="104" y="68" width="16" height="16" rx="3" class="c o6"/><rect x="124" y="68" width="16" height="16" rx="3" class="cs"/><rect x="144" y="68" width="16" height="16" rx="3" class="c"/><rect x="164" y="68" width="16" height="16" rx="3" class="m o2"/><rect x="184" y="68" width="16" height="16" rx="3" class="c o6"/><rect x="204" y="68" width="16" height="16" rx="3" class="c"/><rect x="50" y="72" width="40" height="8" rx="4" class="m o3"/><rect x="104" y="90" width="16" height="16" rx="3" class="m o2"/><rect x="124" y="90" width="16" height="16" rx="3" class="c o6"/><rect x="144" y="90" width="16" height="16" rx="3" class="cs"/><rect x="164" y="90" width="16" height="16" rx="3" class="c"/><rect x="184" y="90" width="16" height="16" rx="3" class="cs"/><rect x="204" y="90" width="16" height="16" rx="3" class="c o6"/><rect x="50" y="94" width="40" height="8" rx="4" class="m o3"/><rect x="236" y="24" width="40" height="82" rx="6" class="cs o6"/><path d="M246 62l8 8 14-18" class="lc" stroke-width="4" fill="none"/></svg></div>
         <div class="body">
@@ -531,20 +548,6 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
-    </div>
-</div>
-  </section>
-
-  <section aria-labelledby="pilotage">
-    <div class="drawer-head">
-      <h2 id="pilotage">Pilotage</h2>
-      <p>Anticiper les livraisons à partir des données réelles de l'équipe</p>
-      <span class="count">1 outil</span>
-    </div>
-    <div class="rail">
-      <button type="button" class="arrow prev" aria-controls="grid-pilotage" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="arrow next" aria-controls="grid-pilotage" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="grid" id="grid-pilotage" tabindex="0" aria-label="Outils">
       <a class="tool" id="monte-carlo" data-pitch="Prévoir une date de livraison" href="https://agileroy.github.io/monte-carlo/" target="_blank" rel="noopener" style="--tc:#2D50D2">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><rect x="60" y="101" width="12" height="7" rx="2" class="cs"/><rect x="76" y="93" width="12" height="15" rx="2" class="cs"/><rect x="92" y="81" width="12" height="27" rx="2" class="cs"/><rect x="108" y="62" width="12" height="46" rx="2" class="cs"/><rect x="124" y="43" width="12" height="65" rx="2" class="c"/><rect x="140" y="30" width="12" height="78" rx="2" class="c"/><rect x="156" y="33" width="12" height="75" rx="2" class="c"/><rect x="172" y="47" width="12" height="61" rx="2" class="c"/><rect x="188" y="64" width="12" height="44" rx="2" class="c"/><rect x="204" y="79" width="12" height="29" rx="2" class="cs"/><rect x="220" y="91" width="12" height="17" rx="2" class="cs"/><rect x="236" y="100" width="12" height="8" rx="2" class="cs"/><rect x="252" y="103" width="12" height="5" rx="2" class="cs"/><path d="M156 18v92" class="ln o5" stroke-width="1.5" stroke-dasharray="3 4"/><text x="156" y="14" class="tiny">P50</text><path d="M204 18v92" class="ln o5" stroke-width="1.5" stroke-dasharray="3 4"/><text x="204" y="14" class="tiny">P85</text><path d="M236 18v92" class="ln o5" stroke-width="1.5" stroke-dasharray="3 4"/><text x="236" y="14" class="tiny">P95</text><path d="M54 110h222" class="ln o4" stroke-width="1.5"/></svg></div>
         <div class="body">
@@ -555,20 +558,20 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
+      </div>
     </div>
-</div>
   </section>
 
-  <section aria-labelledby="formation">
+  <section aria-labelledby="scrum">
     <div class="drawer-head">
-      <h2 id="formation">En formation</h2>
-      <p>Jeux et ateliers pour se former : Scrum, flux, techniques produit</p>
-      <span class="count">7 outils</span>
+      <h2 id="scrum">Comprendre Scrum</h2>
+      <p>Jeux pour former au cadre Scrum</p>
+      <span class="count">3 outils</span>
     </div>
     <div class="rail">
-      <button type="button" class="arrow prev" aria-controls="grid-formation" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="arrow next" aria-controls="grid-formation" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="grid" id="grid-formation" tabindex="0" aria-label="Outils">
+      <button type="button" class="arrow prev" aria-controls="grid-scrum" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-scrum" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-scrum" tabindex="0" aria-label="Outils">
       <a class="tool" id="roles-responsabilites" data-pitch="Jeu pour apprendre les rôles Scrum" href="https://agileroy.github.io/roles-responsabilites/" target="_blank" rel="noopener" style="--tc:#B4457A">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><circle cx="134" cy="56" r="38" class="c o5"/><circle cx="186" cy="56" r="38" class="cs o9"/><circle cx="160" cy="92" r="38" class="c o3"/><text x="114" y="50" class="lbl">PO</text><text x="206" y="50" class="lbl">SM</text><text x="160" y="116" class="lbl">Dev</text><rect x="238" y="18" width="34" height="48" rx="5" class="w sh" transform="rotate(10 255 42)"/><text x="256" y="48" class="lbl" transform="rotate(10 255 42)">?</text></svg></div>
         <div class="body">
@@ -599,6 +602,20 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flux">
+    <div class="drawer-head">
+      <h2 id="flux">Jeux sur le flux et le produit</h2>
+      <p>Faire vivre la limite de WIP, le coût du multitâche, la découverte produit</p>
+      <span class="count">3 outils</span>
+    </div>
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-flux" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-flux" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-flux" tabindex="0" aria-label="Outils">
       <a class="tool" id="wip-limit-game" data-pitch="Jeu pour sentir l'effet des limites de WIP" href="https://agileroy.github.io/wip-limit-game/" target="_blank" rel="noopener" style="--tc:#C2410C">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><rect x="58" y="14" width="62" height="100" rx="8" class="cs o6"/><rect x="96" y="20" width="18" height="14" rx="4" class="c"/><text x="105" y="31" class="tinyw">2</text><circle cx="89" cy="58" r="12" class="w sh"/><circle cx="89" cy="58" r="6" class="c o6"/><circle cx="89" cy="88" r="12" class="w sh"/><circle cx="89" cy="88" r="6" class="c o6"/><rect x="130" y="14" width="62" height="100" rx="8" class="cs o6"/><rect x="168" y="20" width="18" height="14" rx="4" class="c"/><text x="177" y="31" class="tinyw">2</text><circle cx="161" cy="58" r="12" class="w sh"/><circle cx="161" cy="58" r="6" class="c o6"/><circle cx="161" cy="88" r="12" class="w sh"/><circle cx="161" cy="88" r="6" class="c o6"/><rect x="202" y="14" width="62" height="100" rx="8" class="cs o6"/><rect x="240" y="20" width="18" height="14" rx="4" class="c"/><text x="249" y="31" class="tinyw">2</text><circle cx="233" cy="58" r="12" class="w sh"/><circle cx="233" cy="58" r="6" class="c o6"/><path d="M126 64h10M198 64h10" class="lc" stroke-width="3"/><path d="M134 60l4 4-4 4M206 60l4 4-4 4" class="lc" stroke-width="3" fill="none"/></svg></div>
         <div class="body">
@@ -619,16 +636,6 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
-      <a class="tool" id="jeu-5-carres" data-pitch="Casse-têtes à résoudre seul ou en équipe" href="https://agileroy.github.io/casse-tetes/" target="_blank" rel="noopener" style="--tc:#B7791F">
-        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M18 58L40 58L18 80z" class="c sh"/><path d="M40 80L62 80L62 102L40 102z" class="cs sh"/><path d="M40 58L62 58L62 80L40 80L40 102L18 102L18 80z" class="c sh"/><path d="M78 58L100 58L100 80L78 102z" class="cs sh"/><path d="M100 58L122 58L122 102L100 80z" class="c sh"/><path d="M78 102L100 80L122 102z" class="cs sh"/><path d="M138 58L182 58L138 102z" class="c sh"/><path d="M182 58L182 80L160 102L138 102z" class="cs sh"/><path d="M202 26L202 48L180 48z" class="c sh" transform="rotate(-18 194 41)"/><path d="M198 58L220 58L198 80z" class="cs sh"/><path d="M242 80L242 102L220 102z" class="c sh"/><path d="M220 58L242 58L242 80L220 102L198 102L198 80z" class="cs sh"/><path d="M258 58L280 58L258 102z" class="c sh"/><path d="M280 58L280 102L258 102z" class="cs sh"/><path d="M280 58L302 58L302 102L280 102z" class="c sh"/></svg></div>
-        <div class="body">
-          <h3>Casse-têtes, seul ou en équipe</h3>
-          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 40 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul, ou en équipes de 5</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance, ou en salle</li></ul>
-          <p>Deux casse-têtes à résoudre. En équipe, le jeu des 5 carrés : aucun mot, on ne peut que donner ses pièces. Seul, les mulets de Sam Loyd, l’énigme de 1858.</p>
-          <div class="chips"><span class="chip">coopération</span><span class="chip">casse-tête</span><span class="chip">temps réel</span></div>
-          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
-        </div>
-      </a>
       <a class="tool" id="atelier-produit" data-pitch="Initiation au Design Thinking" href="https://agileroy.github.io/atelier-produit/" target="_blank" rel="noopener" style="--tc:#059669">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M40 66 L100 24 L160 66 L100 108z" class="cs o8"/><path d="M160 66 L220 24 L280 66 L220 108z" class="c o5"/><rect x="82" y="44" width="22" height="22" rx="2" class="w sh" transform="rotate(-6 93 55)"/><rect x="104" y="62" width="22" height="22" rx="2" class="note sh" transform="rotate(5 115 73)"/><rect x="206" y="40" width="22" height="22" rx="2" class="note sh" transform="rotate(4 217 51)"/><rect x="222" y="64" width="22" height="22" rx="2" class="w sh" transform="rotate(-5 233 75)"/><rect x="190" y="62" width="22" height="22" rx="2" class="w sh" transform="rotate(8 201 73)"/></svg></div>
         <div class="body">
@@ -639,8 +646,8 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
+      </div>
     </div>
-</div>
   </section>
   </main>
 
