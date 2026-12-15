@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>Boîte à outils agile</title>
+<meta name="description" content="17 outils gratuits pour les équipes agiles : rituels (ROTI, météo, poker planning), coaching, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
+<meta property="og:title" content="Boîte à outils agile">
+<meta property="og:description" content="17 outils gratuits pour les équipes agiles : rituels (ROTI, météo, poker planning), coaching, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agileroy.github.io/outils/">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* Layout : en-tête avec l'éventail des outils, puis quatre tiroirs (atelier, progresser, pilotage, formation).
@@ -84,6 +89,7 @@ h1 .tag {
 }
 .lede { margin: 0; color: var(--muted); font-size: 17px; max-width: 58ch; }
 
+main { display: grid; gap: clamp(36px, 5vw, 56px); }
 section { display: grid; gap: 16px; }
 .drawer-head {
   display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
@@ -403,6 +409,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     </nav>
   </header>
 
+  <main>
   <section aria-labelledby="atelier">
     <div class="drawer-head">
       <h2 id="atelier">En atelier</h2>
@@ -635,6 +642,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     </div>
 </div>
   </section>
+  </main>
 
   <footer><span>17 outils · <a href="/">Mon profil</a></span><span>Une idée d'outil, une remarque ? <a href="https://www.linkedin.com/in/leroy-vincent/" target="_blank" rel="noopener">Écrivez-moi sur LinkedIn</a></span></footer>
 </div>
