@@ -297,7 +297,7 @@ h2 {
 /* Petite vidéo en boucle : l'éventail des outils s'ouvre, quelques outils passent au premier plan (décoratif, muet) */
 .hero-video { width: 288px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0f1530;
   box-shadow: 0 14px 28px -18px rgba(23, 32, 51, .7), 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); }
-.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; clip-path: inset(0 round 14px); }
 @media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-video { display: none; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .body { display: grid; gap: 10px; min-width: 0; align-content: start; }
