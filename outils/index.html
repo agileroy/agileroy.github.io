@@ -330,6 +330,14 @@ h3 {
 
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .topbar-right { display: flex; align-items: center; gap: 16px; }
+.feedback-link {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.feedback-link:hover { border-color: var(--accent); color: var(--accent); }
+.feedback-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) { .feedback-link span { display: none; } .feedback-link { padding: 9px; } }
 .brand { display: block; line-height: 0; border-radius: 6px; }
 .brand:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .brand img { height: 72px; width: auto; }
@@ -372,6 +380,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <div class="topbar">
       <div class="who">Vincent Leroy · Scrum Master</div>
       <div class="topbar-right">
+        <a class="feedback-link" href="https://www.linkedin.com/in/leroy-vincent/" target="_blank" rel="noopener" title="Signaler un bug ou partager une idée : écrivez-moi sur LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M9 10.5h6M9 13.5h4"/></svg><span>Un bug, une idée ?</span></a>
         <a class="brand" href="/" title="Agi'Leroy · Mon profil">
           <img class="logo-light" src="/img/logo-agileroy.png" width="110" height="72" alt="Agi'Leroy">
           <img class="logo-dark" src="/img/logo-agileroy-dark.png" width="110" height="72" alt="Agi'Leroy">
