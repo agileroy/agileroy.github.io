@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>Boîte à outils agile</title>
-<meta name="description" content="18 outils gratuits pour les équipes agiles : outils pour chaque sprint (ROTI, météo, poker planning, vote de confiance), confiance et motivation, management, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
+<meta name="description" content="19 outils gratuits pour les équipes agiles : outils pour chaque sprint (ROTI, météo, poker planning, vote de confiance), confiance et coopération, Management 3.0, pilotage, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
 <meta property="og:title" content="Boîte à outils agile">
-<meta property="og:description" content="18 outils gratuits pour les équipes agiles : outils pour chaque sprint (ROTI, météo, poker planning, vote de confiance), confiance et motivation, management, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
+<meta property="og:description" content="19 outils gratuits pour les équipes agiles : outils pour chaque sprint (ROTI, météo, poker planning, vote de confiance), confiance et coopération, Management 3.0, pilotage, prévisions Monte Carlo et jeux de formation Scrum. Sans compte, dans le navigateur.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agileroy.github.io/outils/">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-/* Layout : en-tête avec l'éventail des outils, puis cinq tiroirs par besoin (au fil du sprint, confiance, manager, Scrum, flux et produit).
+/* Layout : en-tête avec l'éventail des outils, puis six tiroirs par besoin (au fil du sprint, confiance, Management 3.0, manager, Scrum, flux et produit).
    Chaque outil a sa couleur (--tc), un aperçu illustré et les mêmes repères : durée, pour qui, format. */
 :root {
   --bg: #EEF1F6;
@@ -142,6 +142,8 @@ h2 {
 .grid.is-static > .tool, .all .grid > .tool { --d: 0 !important; filter: none; opacity: 1; transform: none; }
 .grid.is-static > .tool:hover, .all .grid > .tool:hover { transform: translateY(-3px); }
 .all .grid > .is-clone, .all .arrow, .all .dots { display: none; }
+/* Deux outils : deux colonnes, sans place vide */
+@media (min-width: 601px) { .grid.is-static.n2, .all .grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Quatre outils : quatre colonnes ; un seul outil : carte en largeur (aperçu à gauche, texte à droite) */
 .grid.is-static.n4, .all .grid.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .all .grid.n4 .body, .grid.is-static.n4 .body { padding: 16px 16px 18px; }
@@ -192,7 +194,7 @@ h2 {
 .overview { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px 20px 18px; }
 .overview-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .overview-head h2 { font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.overview-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 24px; }
+.overview-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
 .overview-cols h3 { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 .overview-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .overview-cols a {
@@ -495,9 +497,9 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <section aria-labelledby="confiance">
     <div class="drawer-head">
-      <h2 id="confiance">Confiance et motivation</h2>
+      <h2 id="confiance">Confiance et coopération</h2>
       <p>Ce qui fait parler l'équipe d'elle-même</p>
-      <span class="count">3 outils</span>
+      <span class="count">2 outils</span>
     </div>
     <div class="rail">
       <button type="button" class="arrow prev" aria-controls="grid-confiance" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -513,6 +515,30 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
+      <a class="tool" id="jeu-5-carres" data-pitch="Casse-têtes à résoudre seul ou en équipe" href="https://agileroy.github.io/casse-tetes/" target="_blank" rel="noopener" style="--tc:#B7791F">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M18 58L40 58L18 80z" class="c sh"/><path d="M40 80L62 80L62 102L40 102z" class="cs sh"/><path d="M40 58L62 58L62 80L40 80L40 102L18 102L18 80z" class="c sh"/><path d="M78 58L100 58L100 80L78 102z" class="cs sh"/><path d="M100 58L122 58L122 102L100 80z" class="c sh"/><path d="M78 102L100 80L122 102z" class="cs sh"/><path d="M138 58L182 58L138 102z" class="c sh"/><path d="M182 58L182 80L160 102L138 102z" class="cs sh"/><path d="M202 26L202 48L180 48z" class="c sh" transform="rotate(-18 194 41)"/><path d="M198 58L220 58L198 80z" class="cs sh"/><path d="M242 80L242 102L220 102z" class="c sh"/><path d="M220 58L242 58L242 80L220 102L198 102L198 80z" class="cs sh"/><path d="M258 58L280 58L258 102z" class="c sh"/><path d="M280 58L280 102L258 102z" class="cs sh"/><path d="M280 58L302 58L302 102L280 102z" class="c sh"/></svg></div>
+        <div class="body">
+          <h3>Casse-têtes, seul ou en équipe</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 40 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul, ou en équipes de 5</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance, ou en salle</li></ul>
+          <p>Deux casse-têtes à résoudre. En équipe, le jeu des 5 carrés : aucun mot, on ne peut que donner ses pièces. Seul, les mulets de Sam Loyd, l’énigme de 1858.</p>
+          <div class="chips"><span class="chip">coopération</span><span class="chip">casse-tête</span><span class="chip">temps réel</span></div>
+          <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
+        </div>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="management30">
+    <div class="drawer-head">
+      <h2 id="management30">Management 3.0</h2>
+      <p>Pratiques de Jurgen Appelo : motivation et délégation</p>
+      <span class="count">2 outils</span>
+    </div>
+    <div class="rail">
+      <button type="button" class="arrow prev" aria-controls="grid-management30" aria-label="Outil précédent" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="arrow next" aria-controls="grid-management30" aria-label="Outil suivant" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="grid" id="grid-management30" tabindex="0" aria-label="Outils">
       <a class="tool" id="moving-motivators" data-pitch="Comprendre ce qui motive chacun" href="https://agileroy.github.io/moving-motivators/" target="_blank" rel="noopener" style="--tc:#E0782B">
         <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M24 70h272" class="ln o4" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="34" y="66" width="30" height="44" rx="5" class="cs sh"/><rect x="72" y="34" width="30" height="44" rx="5" class="c sh"/><rect x="110" y="54" width="30" height="44" rx="5" class="cs sh"/><rect x="148" y="24" width="30" height="44" rx="5" class="c sh"/><rect x="186" y="60" width="30" height="44" rx="5" class="cs sh"/><rect x="224" y="42" width="30" height="44" rx="5" class="c sh"/><rect x="262" y="68" width="30" height="44" rx="5" class="cs sh"/></svg></div>
         <div class="body">
@@ -523,13 +549,13 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
-      <a class="tool" id="jeu-5-carres" data-pitch="Casse-têtes à résoudre seul ou en équipe" href="https://agileroy.github.io/casse-tetes/" target="_blank" rel="noopener" style="--tc:#B7791F">
-        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><path d="M18 58L40 58L18 80z" class="c sh"/><path d="M40 80L62 80L62 102L40 102z" class="cs sh"/><path d="M40 58L62 58L62 80L40 80L40 102L18 102L18 80z" class="c sh"/><path d="M78 58L100 58L100 80L78 102z" class="cs sh"/><path d="M100 58L122 58L122 102L100 80z" class="c sh"/><path d="M78 102L100 80L122 102z" class="cs sh"/><path d="M138 58L182 58L138 102z" class="c sh"/><path d="M182 58L182 80L160 102L138 102z" class="cs sh"/><path d="M202 26L202 48L180 48z" class="c sh" transform="rotate(-18 194 41)"/><path d="M198 58L220 58L198 80z" class="cs sh"/><path d="M242 80L242 102L220 102z" class="c sh"/><path d="M220 58L242 58L242 80L220 102L198 102L198 80z" class="cs sh"/><path d="M258 58L280 58L258 102z" class="c sh"/><path d="M280 58L280 102L258 102z" class="cs sh"/><path d="M280 58L302 58L302 102L280 102z" class="c sh"/></svg></div>
+      <a class="tool" id="delegation-poker" data-pitch="Clarifier qui décide quoi dans l'équipe" href="https://agileroy.github.io/delegation-poker/" target="_blank" rel="noopener" style="--tc:#1F7A5C">
+        <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-5 76 128)"><rect x="42" y="18" width="68" height="94" rx="8" class="w sh"/><circle cx="71.0" cy="50" r="18.0" fill="#E0A12B"/><circle cx="94.0" cy="50" r="5.0" class="c o9"/><text x="76" y="99" class="big">1</text></g><g transform="rotate(0 160 128)"><rect x="126" y="18" width="68" height="94" rx="8" class="w sh"/><circle cx="151.5" cy="50" r="11.5" fill="#E0A12B"/><circle cx="168.5" cy="50" r="11.5" class="c o9"/><text x="160" y="99" class="big">4</text></g><g transform="rotate(5 244 128)"><rect x="210" y="18" width="68" height="94" rx="8" class="w sh"/><circle cx="226.0" cy="50" r="5.0" fill="#E0A12B"/><circle cx="249.0" cy="50" r="18.0" class="c o9"/><text x="244" y="99" class="big">7</text></g></svg></div>
         <div class="body">
-          <h3>Casse-têtes, seul ou en équipe</h3>
-          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 40 min</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Seul, ou en équipes de 5</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance, ou en salle</li></ul>
-          <p>Deux casse-têtes à résoudre. En équipe, le jeu des 5 carrés : aucun mot, on ne peut que donner ses pièces. Seul, les mulets de Sam Loyd, l’énigme de 1858.</p>
-          <div class="chips"><span class="chip">coopération</span><span class="chip">casse-tête</span><span class="chip">temps réel</span></div>
+          <h3>Delegation poker</h3>
+          <ul class="facts" aria-label="Repères"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6.5 1.5h3"/></svg><span class="sr">Durée : </span>5 à 10 min par décision</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 0 1 0 4.6M12.5 9.8c1.3.6 2 2 2 4.2"/></svg><span class="sr">Pour : </span>Manager et équipe</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14.5h5M8 11.5v3"/></svg><span class="sr">Format : </span>À distance ou en salle</li></ul>
+          <p>Pour chaque décision, chacun choisit en secret un niveau de délégation de 1 à 7. On révèle, on discute des écarts, et le delegation board garde le niveau retenu.</p>
+          <div class="chips"><span class="chip">Management 3.0</span><span class="chip">delegation board</span></div>
           <div class="go"><span class="cta">Ouvrir <span>→</span></span></div>
         </div>
       </a>
@@ -670,7 +696,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </section>
   </main>
 
-  <footer><span>18 outils · <a href="/">Mon profil</a></span><span>Une idée d'outil, une remarque ? <a href="https://www.linkedin.com/in/leroy-vincent/" target="_blank" rel="noopener">Écrivez-moi sur LinkedIn</a></span></footer>
+  <footer><span>19 outils · <a href="/">Mon profil</a></span><span>Une idée d'outil, une remarque ? <a href="https://www.linkedin.com/in/leroy-vincent/" target="_blank" rel="noopener">Écrivez-moi sur LinkedIn</a></span></footer>
 </div>
 <script>
 (function(){
